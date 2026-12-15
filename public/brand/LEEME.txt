@@ -1,0 +1,5 @@
+Logo del Dr. Jesús Salvatierra
+-------------------------------
+Guarda aquí el logo con el nombre  logo.png  (o logo.svg / logo.webp / logo.jpg).
+Aparece automáticamente en la cabecera al recargar la página.
+Los colores de marca están en  public/office.js  (constante BRAND) y en  public/style.css  (variables :root).

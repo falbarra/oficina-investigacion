@@ -1,0 +1,44 @@
+/* Biblioteca de apoyo */
+.libdrop{border:2px dashed #e3c9ad;background:#fff8f1;border-radius:16px;padding:18px 16px;text-align:center;transition:.2s}
+.libdrop.over,body.dragging .libdrop{border-color:var(--gold);background:#ffefe0;box-shadow:0 0 0 4px rgba(255,122,26,.18)}
+.libdrop h3{margin:0 0 4px;font:400 19px var(--serif)}
+.libdrop p{margin:0 0 12px;font-size:13px;color:var(--dim)}
+.libbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.libbtns button{background:var(--gold);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 13px var(--ui);box-shadow:0 2px 0 #c4560a}
+.libbtns button.alt{background:#fff;color:#1b1c1f;border:1px solid #d9cdbf;box-shadow:none}
+.libprogress{font:600 12.5px var(--ui);color:#b84d00;background:#fff1e6;border-radius:10px;padding:8px 12px}
+.libhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.libhead span{font-size:13px;color:#4a4f57}
+.libhead .row2{display:flex;gap:6px}
+.liblist{display:flex;flex-direction:column;gap:6px}
+.libfolder{font:700 11.5px var(--ui);color:#7c7469;letter-spacing:.04em;margin:8px 0 0;word-break:break-all}
+.libitem{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.libitem.off{opacity:.7;background:#faf8f5}
+.libitem input{width:auto;accent-color:var(--gold)}
+.libext{display:grid;place-items:center;min-width:38px;height:26px;border-radius:7px;background:#fff1e6;color:#b84d00;font:800 10.5px var(--ui);letter-spacing:.03em}
+.libinfo{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.libinfo b{font:700 13px var(--ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libinfo small{font:500 11.5px var(--ui);color:var(--dim)}
+.tag-doc{background:#eef1f5;border-radius:6px;padding:0 5px;font-weight:700;color:#4a4f57}
+.warnline{color:#a3281d}
+.libnote{font-size:12px;color:var(--dim);background:var(--soft);border-radius:10px;padding:8px 12px;margin:0}
+.libsummary{font-size:12.5px;color:#4a4f57;background:var(--soft);border-radius:10px;padding:7px 11px}
+.libsummary a,.libsummary button{background:none;border:0;color:#b84d00;font:700 12.5px var(--ui);text-decoration:underline;cursor:pointer;padding:0}
+body.dragging::after{content:"Suelta aquí los archivos o la carpeta para añadirlos a la biblioteca";position:fixed;inset:12px;border:3px dashed var(--gold);border-radius:20px;background:rgba(255,247,240,.88);display:grid;place-items:center;font:800 20px var(--ui);color:#b84d00;z-index:200;pointer-events:none}
+.tabs .tab{font-size:12.5px;padding:10px 4px}
+.flowbtn.spin{top:54px}
+.flowbtn.night{top:94px}
+/* modo noche: etiquetas y controles en azul oscuro */
+.office3d.is-night .tag{background:rgba(22,33,58,.94);box-shadow:0 4px 14px rgba(0,0,0,.5),0 0 0 1px rgba(125,160,255,.35)}
+.office3d.is-night .tag .tt b{color:#eaf0ff}
+.office3d.is-night .tag .tt em{color:#ffb070}
+.office3d.is-night .tag.hov,.office3d.is-night .tag.sel{box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 0 2px #7da0ff}
+.office3d.is-night .tag-zone{background:rgba(5,8,17,.92)}
+.office3d.is-night .agentcard,.office3d.is-night .zoombox,.office3d.is-night .flowbtn{background:rgba(22,33,58,.95);color:#eaf0ff}
+.office3d.is-night .agentcard b{color:#fff}.office3d.is-night .agentcard span{color:#9fb0d8}
+.office3d.is-night .agentcard button.ghost{background:transparent;color:#eaf0ff;border-color:#3b4b78}
+.office3d.is-night .zoombox button{color:#eaf0ff}.office3d.is-night .zoombox button:hover{background:#2a3a66}
+.office3d.is-night .zoombox .zpct{color:#9fb0d8}
+.office3d.is-night .flowbtn.on{background:var(--gold);color:#fff}
+label.chk{flex-direction:row;align-items:center;gap:8px;font-weight:600;color:#4a4f57}
+label.chk input{width:auto;accent-color:var(--gold)}

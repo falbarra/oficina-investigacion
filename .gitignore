@@ -1,0 +1,23 @@
+# Secretos y entorno local (NUNCA subir a Git)
+.env
+.env.*
+*secret*
+data/google_account.json
+
+# Conversaciones, subidas y archivos temporales del usuario local
+data/chats/
+data/chat_uploads/
+data/library/files/
+data/tmp_voice/
+data/schedule.json
+
+# Binarios pesados locales de empaquetado Mac (se generan en la Mac destino)
+01-Mac-Instalador/
+02-Mac-App/
+.mac_build_tmp*
+
+# Sistema operativo y herramientas locales
+.DS_Store
+._*
+.claude/
+node_modules/

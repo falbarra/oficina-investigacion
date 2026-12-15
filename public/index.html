@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina Oftalmológica de Investigación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="profiles.css">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="features.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="crumbs">
+    <img id="brandlogo" class="brandlogo" alt="Logo del Dr. Jesús Salvatierra" hidden>
+    <span class="wordmark">Dr. Jesús Salvatierra</span>
+    <i class="sep"></i><b>Oficina</b><span class="chev">›</span><span class="dim">Investigación oftalmológica</span>
+  </div>
+  <div class="topright">
+    <span id="nwork" class="chip-work">0 trabajando</span>
+    <div id="engine" class="engine" title="Motor de IA conectado"></div>
+    <button type="button" id="google-btn" class="google-pill" title="Conectar o gestionar cuenta de Google para Gemini IA">
+      <svg class="g-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-1.7H12z"/>
+        <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.2-.2-1.7H12v3.9h5.5c-.3 1.5-1.2 2.7-2.5 3.5l3.1 2.4c1.9-1.8 3.5-4.5 3.5-8.1z"/>
+        <path fill="#FBBC05" d="M6 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L2.8 7.2C2.3 8.6 2 10.3 2 12s.3 3.4.8 4.8L6 14.3z"/>
+        <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.1-2.4c-.9.6-2 .9-3.5.9-2.7 0-5-1.8-5.8-4.3l-3.2 2.5C4.7 19.6 8.1 22 12 22z"/>
+      </svg>
+      <span id="google-btn-label">Conectar Google</span>
+    </button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="plan">
+    <h1 class="bigtitle">Oficina de Investigación <span>Oftalmológica</span></h1>
+    <p class="subtitle">Todo tu equipo. Cada caso. Tu oficina. <span id="caseline"></span></p>
+    <div id="deptTabs" class="dtabs" role="tablist" aria-label="Departamentos"></div>
+    <div id="office" class="office"></div>
+    <div id="flow" class="flow" aria-label="Flujo de trabajo"></div>
+    <p id="narr" class="narr">Un día soleado en la oficina. Cuando llegue un caso, el dossier saldrá de recepción por el pasillo.</p>
+  </section>
+
+  <aside class="panel">
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="chat" role="tab">Chat</button>
+      <button class="tab" data-tab="case" role="tab">Caso <i id="casedot" class="dot"></i></button>
+      <button class="tab" data-tab="team" role="tab">Equipo</button>
+      <button class="tab" data-tab="library" role="tab">Biblioteca</button>
+      <button class="tab" data-tab="agenda" role="tab">Agenda</button>
+    </nav>
+
+    <!-- CHAT -->
+    <div id="tab-chat" class="pane on">
+      <div id="chips" class="chips"></div>
+      <div id="who" class="who"></div>
+      <div class="voice-toolbar" id="voice-toolbar">
+        <div class="vt-left">
+          <span class="vt-dot" id="vt-dot"></span>
+          <span id="vt-status">Voz y adjuntos listos</span>
+        </div>
+        <div class="vt-actions">
+          <button type="button" class="vt-chip" id="vt-tts-toggle" aria-pressed="false" title="Leer en voz alta las respuestas de cada especialista">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span id="vt-tts-label">Voz OFF</span>
+          </button>
+          <button type="button" class="vt-chip" id="vt-cont-toggle" aria-pressed="false" title="Volver a escuchar automáticamente después de que hable el especialista">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span>Continuo</span>
+          </button>
+          <button type="button" class="vt-chip vt-stop" id="vt-stop-btn" hidden title="Detener lectura en voz alta">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+            <span>Silenciar</span>
+          </button>
+        </div>
+      </div>
+      <div id="msgs" class="msgs" aria-live="polite"></div>
+      <div id="quick" class="quick"></div>
+
+      <!-- Bandeja de archivos adjuntos listos para enviar en el chat -->
+      <div id="chat-att-bar" class="chat-att-bar" hidden>
+        <div id="chat-att-list" class="chat-att-list"></div>
+        <div class="chat-att-opts">
+          <label class="att-lib-chk" title="Indexar también estos archivos en la Biblioteca general como [DOC:n]">
+            <input type="checkbox" id="chat-att-to-lib"> Guardar también en Biblioteca
+          </label>
+          <button type="button" class="mini" id="chat-att-clear">Quitar todos</button>
+        </div>
+      </div>
+
+      <!-- Barra en vivo durante grabación de micrófono -->
+      <div id="voice-rec-bar" class="voice-rec-bar" hidden>
+        <span class="rec-badge">● Grabando</span>
+        <span id="voice-rec-time" class="rec-time">00:00</span>
+        <div class="rec-meter" id="voice-meter" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span id="voice-interim" class="rec-interim">Habla ahora…</span>
+        <button type="button" class="mini" id="voice-cancel-btn">Cancelar</button>
+        <button type="button" class="rec-send-btn" id="voice-finish-btn">Transcribir ▸</button>
+      </div>
+
+      <form id="chatform" class="composer">
+        <input type="file" id="chat-files-input" multiple hidden accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.docx,.doc,.rtf,.odt,.xlsx,.pptx,.csv,.tsv,.txt,.md,.json,.bib,.ris,.nbib,.xml,.html">
+        <textarea id="input" rows="1" placeholder="Escribe un mensaje o consulta médica…"></textarea>
+        <div class="composer-bar">
+          <div class="composer-tools">
+            <button type="button" id="btn-attach" class="tool-btn" title="Adjuntar archivos al chat (PDF, imágenes OCT, Word, Excel, CSV… o arrastra / Cmd+V)" aria-label="Adjuntar archivos al chat">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              <span>Adjuntar</span>
+            </button>
+            <button type="button" id="btn-mic" class="tool-btn mic-btn" title="Hablar por micrófono con el especialista" aria-label="Hablar por micrófono">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <span id="btn-mic-label">Dictar</span>
+            </button>
+          </div>
+          <button type="submit" id="send" class="send-btn">
+            <span>Enviar</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- CASO -->
+    <div id="tab-case" class="pane">
+      <form id="caseform" class="card">
+        <h3>Abrir un caso</h3>
+        <label>Tema de investigación
+          <textarea id="f-topic" rows="2" placeholder="Ej.: Eficacia de anti-VEGF en edema macular diabético: comparación de aflibercept y faricimab"></textarea>
+        </label>
+        <div class="row">
+          <label>Revista objetivo
+            <input id="f-journal" list="journals" placeholder="Ophthalmology, JAMA Ophthalmology…">
+            <datalist id="journals">
+              <option>Ophthalmology</option><option>JAMA Ophthalmology</option><option>American Journal of Ophthalmology</option>
+              <option>British Journal of Ophthalmology</option><option>Investigative Ophthalmology &amp; Visual Science</option>
+              <option>Acta Ophthalmologica</option><option>Eye</option><option>Retina</option><option>Cornea</option>
+              <option>Journal of Glaucoma</option><option>Archivos de la Sociedad Española de Oftalmología</option>
+            </datalist>
+          </label>
+          <label>Idioma principal (siempre se entrega también en el otro)
+            <select id="f-lang"><option value="en">Inglés</option><option value="es">Español</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Años a revisar <input id="f-years" type="number" min="1" max="20" value="5"></label>
+          <label>Nº máx. de artículos <input id="f-max" type="number" min="4" max="25" value="12"></label>
+        </div>
+        <div id="libsummary" class="libsummary"></div>
+        <label class="chk"><input type="checkbox" id="f-lib" checked> Usar la biblioteca de apoyo en este caso</label>
+        <button type="submit" class="primary">Abrir caso ▸</button>
+        <p class="hint">PubMed se consulta en tiempo real. Los agentes solo pueden citar artículos recuperados.</p>
+      </form>
+
+      <div id="runbox"></div>
+      <div class="card"><div class="histhead"><h3>Historial de casos</h3><button type="button" class="mini danger" id="hist-clear">Borrar historial</button></div><div id="history" class="history"></div></div>
+    </div>
+
+    <!-- EQUIPO -->
+    <div id="tab-team" class="pane">
+      <p class="hint" style="margin:0">Las 8 personas de la oficina. Pulsa una ficha para leer su biografía, qué recibe, qué entrega y cómo ha rendido en tus casos.</p>
+      <div id="teamgrid" class="teamgrid"></div>
+    </div>
+
+    <!-- BIBLIOTECA -->
+    <div id="tab-library" class="pane">
+      <div id="libdrop" class="libdrop">
+        <h3>Biblioteca de apoyo</h3>
+        <p>Adjunta archivos o una carpeta entera con información para respaldar tus investigaciones. También puedes arrastrarlos a cualquier parte de esta página.</p>
+        <div class="libbtns">
+          <button type="button" id="lib-btn-files">Adjuntar archivos</button>
+          <button type="button" id="lib-btn-folder" class="alt">Adjuntar carpeta</button>
+        </div>
+        <input type="file" id="lib-files" multiple hidden>
+        <input type="file" id="lib-folder" webkitdirectory hidden>
+      </div>
+      <div id="libprogress" class="libprogress" hidden></div>
+      <div class="libhead"><span id="libstats"></span><div class="row2"><button type="button" class="mini" id="lib-all-on">Activar todos</button><button type="button" class="mini" id="lib-all-off">Desactivar todos</button></div></div>
+      <div id="liblist" class="liblist"></div>
+      <p class="libnote">Leemos PDF, Word, Excel, PowerPoint, HTML y textos (no hay OCR: las imágenes y los PDF escaneados se guardan pero no se leen). Al abrir un caso, los agentes reciben los fragmentos más relevantes de los documentos activos (hasta unos 60 000 caracteres) y los citan como <b>[DOC:n]</b>. Es material tuyo, no verificado en PubMed: la Revisora lo contrasta, pero nunca recibe un PMID.</p>
+    </div>
+
+    <!-- AGENDA -->
+    <div id="tab-agenda" class="pane">
+      <form id="schedform" class="card">
+        <h3>Programar investigación recurrente</h3>
+        <label>Tema <input id="s-topic" placeholder="Ej.: Novedades en terapias para glaucoma"></label>
+        <div class="row">
+          <label>Frecuencia <select id="s-cad"><option value="daily">Diaria</option><option value="weekly">Semanal</option></select></label>
+          <label>Hora <input id="s-time" type="time" value="07:00"></label>
+          <label id="s-daywrap" hidden>Día <select id="s-day"><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option></select></label>
+        </div>
+        <div class="row">
+          <label>Revista <input id="s-journal" list="journals"></label>
+          <label>Idioma <select id="s-lang"><option value="en">Inglés</option><option value="es">Español</option></select></label>
+        </div>
+        <button type="submit" class="primary">Añadir a la agenda</button>
+        <p class="hint">La agenda se ejecuta mientras el servidor de la oficina esté encendido.</p>
+      </form>
+      <div class="card"><h3>Agenda activa</h3><div id="schedlist"></div></div>
+    </div>
+  </aside>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheethead">
+      <div><b id="m-title"></b><span id="m-sub"></span></div>
+      <div class="sheetbtns" id="m-btns"></div>
+      <button id="m-close" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="m-tabs" class="mtabs"></div>
+    <div id="m-body" class="mbody doc"></div>
+  </div>
+</div>
+
+<!-- Modal de Conexión con Cuenta de Google (Gemini IA + Llavero macOS) -->
+<div id="google-modal" class="gmodal" hidden>
+  <div class="gsheet" role="dialog" aria-modal="true" aria-labelledby="gm-title">
+    <div class="ghead">
+      <div class="ghead-brand">
+        <div class="g-badge-lg">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-1.7H12z"/>
+            <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.2-.2-1.7H12v3.9h5.5c-.3 1.5-1.2 2.7-2.5 3.5l3.1 2.4c1.9-1.8 3.5-4.5 3.5-8.1z"/>
+            <path fill="#FBBC05" d="M6 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L2.8 7.2C2.3 8.6 2 10.3 2 12s.3 3.4.8 4.8L6 14.3z"/>
+            <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.1-2.4c-.9.6-2 .9-3.5.9-2.7 0-5-1.8-5.8-4.3l-3.2 2.5C4.7 19.6 8.1 22 12 22z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 id="gm-title">Conecta tu cuenta de Google</h2>
+          <p>Activa los modelos Gemini de IA, análisis de adjuntos PDF/imágenes y comunicación por voz.</p>
+        </div>
+      </div>
+      <button type="button" id="gm-close" class="gm-close" aria-label="Cerrar ventana">✕</button>
+    </div>
+
+    <div class="gbody">
+      <!-- Estado actual cuando ya hay cuenta conectada -->
+      <div id="gm-connected-box" class="gm-connected" hidden>
+        <div class="gm-conn-info">
+          <span class="gm-ok-dot"></span>
+          <div>
+            <strong id="gm-conn-name">Cuenta de Google conectada</strong>
+            <small id="gm-conn-sub">Credencial guardada en el Llavero de macOS</small>
+          </div>
+        </div>
+        <div class="gm-model-row">
+          <label>Modelo Gemini activo
+            <select id="gm-model-select"></select>
+          </label>
+          <button type="button" id="gm-disconnect" class="mini danger">Desconectar cuenta</button>
+        </div>
+      </div>
+
+      <!-- Pestañas de método de conexión con Google -->
+      <div class="gm-tabs" role="tablist">
+        <button type="button" class="gm-tab on" data-gtab="studio" role="tab">1 · Vincular con Google AI Studio (1 paso)</button>
+        <button type="button" class="gm-tab" data-gtab="oauth" role="tab">2 · OAuth 2.0 Directo (Google Cloud)</button>
+      </div>
+
+      <!-- MODO 1: Google AI Studio con cuenta de Google -->
+      <div id="gtab-studio" class="gm-pane on">
+        <div class="gm-steps">
+          <p><b>Paso 1:</b> Inicia sesión con tu cuenta de Google en Google AI Studio para obtener tu acceso a Gemini:</p>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="g-signin-btn" id="gm-open-studio">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-1.7H12z"/>
+              <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.2-.2-1.7H12v3.9h5.5c-.3 1.5-1.2 2.7-2.5 3.5l3.1 2.4c1.9-1.8 3.5-4.5 3.5-8.1z"/>
+              <path fill="#FBBC05" d="M6 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L2.8 7.2C2.3 8.6 2 10.3 2 12s.3 3.4.8 4.8L6 14.3z"/>
+              <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.1-2.4c-.9.6-2 .9-3.5.9-2.7 0-5-1.8-5.8-4.3l-3.2 2.5C4.7 19.6 8.1 22 12 22z"/>
+            </svg>
+            Iniciar sesión con Google en AI Studio ↗
+          </a>
+        </div>
+
+        <form id="gm-key-form" class="gm-form">
+          <label>Correo de tu cuenta de Google (opcional, para identificar tu sesión)
+            <input type="email" id="gm-email" placeholder="ejemplo@gmail.com" autocomplete="email">
+          </label>
+          <label>Clave de acceso Gemini de tu cuenta de Google
+            <div class="gm-key-wrap">
+              <input type="password" id="gm-apikey" placeholder="AIzaSy..." autocomplete="off" required>
+              <button type="button" id="gm-toggle-vis" class="mini">Mostrar</button>
+            </div>
+          </label>
+          <p class="hint">🔒 Se cifra localmente en el <b>Llavero de macOS (Keychain)</b> de este equipo. Nunca sale hacia servidores de terceros.</p>
+          <div id="gm-msg" class="gm-msg" hidden></div>
+          <div class="gm-foot">
+            <button type="button" id="gm-skip" class="gm-link-btn">Explorar sin IA por ahora</button>
+            <button type="submit" class="primary" id="gm-submit-key">Verificar y conectar cuenta</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- MODO 2: OAuth 2.0 Loopback PKCE con Google Cloud Desktop Client -->
+      <div id="gtab-oauth" class="gm-pane">
+        <form id="gm-oauth-form" class="gm-form">
+          <p class="hint" style="font-size:13px">Si cuentas con un cliente OAuth 2.0 de Escritorio en Google Cloud Console (con <i>Generative Language API</i> habilitada), autoriza directamente con tu cuenta de Google en el navegador:</p>
+          <label>Google OAuth Client ID (Desktop App)
+            <input type="text" id="gm-client-id" placeholder="1234567890-abc...apps.googleusercontent.com">
+          </label>
+          <div class="row">
+            <label>Client Secret (opcional en PKCE)
+              <input type="password" id="gm-client-secret" placeholder="GOCSPX-...">
+            </label>
+            <label>Google Cloud Project ID (opcional)
+              <input type="text" id="gm-project-id" placeholder="mi-proyecto-gcp">
+            </label>
+          </div>
+          <div id="gm-oauth-msg" class="gm-msg" hidden></div>
+          <div class="gm-foot">
+            <span></span>
+            <button type="submit" class="g-signin-btn primary-oauth" id="gm-start-oauth">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-1.7H12z"/>
+                <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.2-.2-1.7H12v3.9h5.5c-.3 1.5-1.2 2.7-2.5 3.5l3.1 2.4c1.9-1.8 3.5-4.5 3.5-8.1z"/>
+                <path fill="#FBBC05" d="M6 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L2.8 7.2C2.3 8.6 2 10.3 2 12s.3 3.4.8 4.8L6 14.3z"/>
+                <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.1-2.4c-.9.6-2 .9-3.5.9-2.7 0-5-1.8-5.8-4.3l-3.2 2.5C4.7 19.6 8.1 22 12 22z"/>
+              </svg>
+              Continuar con Google (OAuth 2.0)
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="md.js"></script>
+<script src="office.js"></script>
+<script src="profiles.js"></script>
+<script src="library.js"></script>
+<script src="app.js"></script>
+<script src="features.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+/* Tema de interfaz: azul marino como color de estructura, naranja como acento.
+   Se carga al final para sobrescribir los colores definidos en style.css, profiles.css y library.css. */
+:root{--navy:#16213A;--navy2:#1F2E52;--blue:#2D6CDF;--bluesoft:#eef2fb;--blueline:#d5ddf0}
+
+/* cabecera */
+.top{background:var(--navy);border-bottom:3px solid var(--gold);color:#fff}
+.crumbs,.wordmark{color:#fff}
+.crumbs .sep{background:rgba(255,255,255,.25)}
+.crumbs .chev{color:#7f8fb5}
+.crumbs .dim{color:#b8c4e0}
+.brandlogo{background:#fff;border-radius:8px;padding:4px 8px;height:38px}
+.chip-work{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#dbe4ff}
+.chip-work.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.engine{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#c9d4f2}
+.engine b{color:#fff}
+.engine.demo{border-color:var(--amber);color:#ffd98a}
+
+/* títulos y navegación */
+.bigtitle{color:var(--navy)}
+.subtitle{color:#5b6788}
+.subtitle #caseline{color:var(--navy)}
+.dtab{color:var(--navy);border-color:var(--blueline)}
+.dtab:hover{border-color:var(--blue)}
+.dtab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.narr{border-left-color:var(--navy);color:#33405f}
+.fstep:not(:disabled):hover{border-color:var(--blue)}
+
+/* panel lateral */
+.panel{box-shadow:0 10px 30px rgba(22,33,58,.16),0 0 0 1px rgba(22,33,58,.08)}
+.tabs{background:var(--bluesoft);border-bottom:1px solid var(--blueline)}
+.tab.on{color:var(--navy);border-bottom-color:var(--blue)}
+.chip8.on{border-color:var(--blue);box-shadow:0 0 0 2px rgba(45,108,223,.18)}
+.card h3,.libdrop h3,.who b{color:var(--navy)}
+.msg.user{background:var(--navy)}
+.composer textarea:focus,input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,108,223,.18)}
+.quick button:hover{border-color:var(--blue);color:var(--navy)}
+.mini{border-color:var(--navy);color:var(--navy)}
+.mini:hover:not(:disabled){background:var(--navy);color:#fff}
+.sheetbtns .mini{border-color:rgba(255,255,255,.4);color:#fff}
+.sheetbtns .mini:hover:not(:disabled){background:#fff;color:var(--navy)}
+.libitem input,.libdrop input{accent-color:var(--blue)}
+
+/* documentos y ventanas */
+.sheethead{background:var(--navy)}
+.doc h1,.doc h2,.doc h3{color:var(--navy)}
+.doc a{color:var(--blue)}
+.mtabs button.on{color:var(--navy);border-bottom-color:var(--blue)}
+.slide{border-left-color:var(--navy)}
+.office{box-shadow:0 10px 30px rgba(22,33,58,.22),0 0 0 1px rgba(22,33,58,.1)}
+
+/* historial: borrar con confirmación */
+.histhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.histhead h3{margin:0}
+.mini.danger{border-color:#b3261e;color:#b3261e}
+.mini.danger:hover:not(:disabled){background:#b3261e;color:#fff}
+.mini:disabled{opacity:.4;cursor:not-allowed}
+.history .h .mini{border-color:#c9d1e6;color:#6b7694;padding:2px 8px}
+.history .h .mini:hover:not(:disabled){background:#b3261e;border-color:#b3261e;color:#fff}
+.confirm-ov{position:fixed;inset:0;background:rgba(22,33,58,.55);display:grid;place-items:center;z-index:400;padding:16px}
+.confirm-box{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:20px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:5px solid #b3261e}
+.confirm-box h4{margin:0 0 8px;font:400 22px var(--serif);color:var(--navy)}
+.confirm-box p{margin:0 0 16px;font-size:14px;line-height:1.45;color:#33405f}
+.confirm-btns{display:flex;justify-content:flex-end;gap:8px}
+.confirm-btns button{border-radius:10px;padding:8px 16px;font:700 13px var(--ui);cursor:pointer;border:1px solid #c9d1e6;background:#fff;color:var(--navy)}
+.confirm-btns .ok{background:#b3261e;border-color:#b3261e;color:#fff}
